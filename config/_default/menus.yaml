@@ -8,6 +8,9 @@ main:
   - name: Blog
     url: /blog/
     weight: 30
+  - name: News
+    url: /news/
+    weight: 35
   - name: CV
     url: https://www.heesoojang.com/uploads/HEESOO%20JANG_CV.pdf
     weight: 40
