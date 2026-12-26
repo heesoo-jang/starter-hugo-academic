@@ -1,0 +1,45 @@
+{{ $author := site.GetPage (printf "/authors/%s" .page.Params.author) }}
+{{ $links := dict }}
+{{ range $author.Params.social }}
+  {{ $links = merge $links (dict .icon .link) }}
+{{ end }}
+<main class="scholar-home">
+  <div class="scholar-profile">
+    {{ with $author.Resources.GetMatch "*avatar*" }}
+      {{ $photo := .Fill "316x316 Center" }}
+      <img width="158" height="158" src="{{ $photo.RelPermalink }}" alt="{{ $author.Title }}">
+    {{ end }}
+    <div class="identity">
+      <div>
+        <h1>{{ $author.Title }}</h1>
+        <div class="role">{{ $author.Params.role }}<br>{{ $author.Params.department }}</div>
+      </div>
+      <div class="contact-links">
+        <a href="{{ $links.envelope }}">Email</a>
+        <a href="{{ index $links "google-scholar" }}">Google Scholar</a>
+        <a href="{{ $links.cv }}">CV</a>
+      </div>
+    </div>
+  </div>
+  <p class="research-question">{{ $author.Params.research_question }}</p>
+  {{ $author.Content }}
+  <details>
+    <summary>Education</summary>
+    <ul>
+      {{ range $author.Params.education.courses }}
+        <li>{{ .course }}, {{ .institution }}</li>
+      {{ end }}
+    </ul>
+  </details>
+  <h2>Selected media</h2>
+  <ul class="media-list">
+    {{ range .page.Params.media }}
+      <li><span>{{ .outlet }}</span><a href="{{ .url }}">{{ .title }}</a></li>
+    {{ end }}
+  </ul>
+  <footer>
+    <a href="{{ $links.linkedin }}">LinkedIn</a>
+    <a href="{{ $links.github }}">GitHub</a>
+    <a href="{{ $links.twitter }}">X</a>
+  </footer>
+</main>
