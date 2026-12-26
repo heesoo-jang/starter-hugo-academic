@@ -1,7 +1,7 @@
 {{ define "main" }}
 <main class="academic-resource-page" id="resource-top">
   <header class="academic-resource-header">
-    <p class="academic-resource-breadcrumb"><a href="{{ "/post/" | relURL }}">Academic Life &amp; Teaching</a></p>
+    <p class="academic-resource-breadcrumb"><a href="{{ "/blog/" | relURL }}">Blog</a></p>
     <h1>{{ .Title | markdownify }}</h1>
     <p class="academic-resource-byline">{{ delimit .Params.authors ", " }}</p>
     <p class="academic-resource-dates">Originally published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time><br>
@@ -15,7 +15,7 @@
         <ul>{{ range . }}<li><a href="#{{ .target }}">{{ .label }}</a></li>{{ end }}</ul>
       {{ else }}{{ .TableOfContents }}{{ end }}
       {{ with .Params.companion_resource }}<p class="academic-resource-companion"><a href="{{ . | relURL }}">Companion application materials</a></p>{{ end }}
-      <p class="academic-resource-back"><a href="{{ "/post/" | relURL }}">All resources</a></p>
+      <p class="academic-resource-back"><a href="{{ "/blog/" | relURL }}">All posts</a></p>
     </nav>
     <div>
       {{/* Normalize legacy internal links without changing original post text. */}}
@@ -24,7 +24,7 @@
       {{ $content = replace $content "href=\"https://www.heesoojang.com/" "href=\"/" }}
       {{ $content = replace $content "href=\"https://heesoojang.com/" "href=\"/" }}
       <article class="article-style academic-resource-original">{{ $content | safeHTML }}</article>
-      <nav class="academic-resource-end" aria-label="After this resource"><a href="#resource-top">Back to top</a><a href="{{ "/post/" | relURL }}">Academic Life &amp; Teaching</a></nav>
+      <nav class="academic-resource-end" aria-label="After this resource"><a href="#resource-top">Back to top</a><a href="{{ "/blog/" | relURL }}">Blog</a></nav>
     </div>
   </div>
 </main>

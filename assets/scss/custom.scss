@@ -3,7 +3,7 @@
 }
 
 // Academic resources retain the original posts and use shared site navigation.
-.academic-life-page, .academic-resource-page {
+.blog-page, .academic-resource-page {
   color: #252222;
   padding: 48px 28px 40px;
   margin: 0 auto;
@@ -16,21 +16,20 @@
   a:focus-visible { outline: 2px solid #881c1c; outline-offset: 4px; }
   [id] { scroll-margin-top: 110px; }
 }
-.academic-life-page { max-width: 860px; }
-.academic-group-nav { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 0 0 24px; margin-bottom: 36px; border-bottom: 1px solid #ddd7d7; font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
-.academic-group { margin: 0 0 45px; }
-.academic-group h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; margin: 0 0 22px; color: #252222; }
-.academic-resource-list { list-style: none; padding: 0; margin: 0; }
-.academic-resource-list li { border-bottom: 1px solid #e5dede; padding: 0 0 22px; margin: 0 0 25px; }
-.academic-resource-list h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; line-height: 1.4; margin: 0 0 9px; }
-.academic-resource-list a { color: #881c1c; text-decoration: underline; text-underline-offset: .17em; }
-.academic-resource-list p { margin: 0 0 7px; }
-.academic-resource-period { font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: #625a5a; }
-.academic-resource-summary { font-size: 17px; line-height: 1.65; color: #252222; }
-.academic-home-resources { max-width: 820px; margin: 0 auto; }
-.academic-home-resources .academic-home-title { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; line-height: 1.25; margin: 0 0 38px; }
-.academic-home-resources .academic-resource-list h3 { font-size: 1.1rem; }
-.academic-archive-link { font-size: 16px; margin: 0; }
+.blog-page { max-width: 860px; }
+.blog-page ul { list-style: none; margin: 0; padding: 0; }
+.blog-page li {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
+  column-gap: 1em;
+  margin-bottom: 1em;
+  overflow-wrap: anywhere;
+}
+.blog-page time { color: #625a5a; }
+@media (max-width: 640px) {
+  .blog-page li { display: block; }
+  .blog-page time { display: block; font-size: .9em; }
+}
 .academic-resource-page { max-width: 1120px; }
 .academic-resource-header { margin-left: 220px; max-width: 780px; }
 .academic-resource-page .academic-resource-header h1 { font-size: 1.9rem; line-height: 1.35; margin-bottom: 18px; }
@@ -61,8 +60,8 @@
   .academic-resource-nav nav > ul > li { flex: 1 1 250px; }
 }
 @media (max-width: 575px) {
-  .academic-life-page, .academic-resource-page { padding: 30px 22px 24px; font-size: 17px; }
-  .academic-life-page h1 { font-size: 2rem; }
+  .blog-page, .academic-resource-page { padding: 30px 22px 24px; font-size: 17px; }
+  .blog-page h1 { font-size: 2rem; }
   .academic-resource-page .academic-resource-header h1 { font-size: 1.6rem; }
   .academic-resource-page .academic-resource-original h2 { font-size: 1.35rem; }
 }

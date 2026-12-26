@@ -1,0 +1,20 @@
+{{ define "main" }}
+<main class="blog-page">
+  <h1>{{ .Title }}</h1>
+  {{ $entries := slice }}
+  {{ range where site.RegularPages "Section" "in" (slice "post" "blog" "essays") }}
+    {{ $entries = $entries | append (dict "date" .PublishDate "title" .Title "url" .RelPermalink) }}
+  {{ end }}
+  {{ range site.Data.essays }}
+    {{ $entries = $entries | append (dict "date" (time .date) "title" .title "url" .url) }}
+  {{ end }}
+  <ul>
+    {{ range sort $entries "date" "desc" }}
+      <li>
+        <time datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "January 2, 2006" }}</time>
+        <a href="{{ .url }}">{{ .title | markdownify }}</a>
+      </li>
+    {{ end }}
+  </ul>
+</main>
+{{ end }}

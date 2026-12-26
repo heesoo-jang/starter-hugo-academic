@@ -19,3 +19,16 @@
   package = "netlify-plugin-hugo-cache-resources"
   [plugins.inputs]
     debug = true
+
+# Match only the former indexes, leaving individual article URLs intact.
+[[redirects]]
+  from = "/essays/"
+  to = "/blog/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post/"
+  to = "/blog/"
+  status = 301
+  force = true
