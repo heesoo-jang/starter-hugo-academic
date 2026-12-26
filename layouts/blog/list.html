@@ -1,20 +1,68 @@
 {{ define "main" }}
 <main class="blog-page">
   <h1>{{ .Title }}</h1>
+  {{ $topics := slice "academic" "teaching" "commentary" }}
   {{ $entries := slice }}
   {{ range where site.RegularPages "Section" "in" (slice "post" "blog" "essays") }}
-    {{ $entries = $entries | append (dict "date" .PublishDate "title" .Title "url" .RelPermalink) }}
+    {{/* Keep existing taxonomy URLs while displaying Academia as academic. */}}
+    {{ $tags := slice }}
+    {{ range .Params.tags }}
+      {{ $tag := lower . }}
+      {{ if eq $tag "academia" }}{{ $tag = "academic" }}{{ end }}
+      {{ $tags = $tags | append $tag }}
+    {{ end }}
+    {{ $entries = $entries | append (dict "date" .PublishDate "title" .Title "url" .RelPermalink "tags" (intersect $topics $tags)) }}
   {{ end }}
   {{ range site.Data.essays }}
-    {{ $entries = $entries | append (dict "date" (time .date) "title" .title "url" .url) }}
+    {{ $entries = $entries | append (dict "date" (time .date) "title" .title "url" .url "tags" (slice "commentary")) }}
   {{ end }}
+  <div class="blog-filters" role="group" aria-label="Filter posts by topic" hidden>
+    <button type="button" data-topic="" aria-pressed="true">All</button>
+    {{ range $topics }}
+      <button type="button" data-topic="{{ . }}" aria-pressed="false">{{ title . }}</button>
+    {{ end }}
+  </div>
+  <span class="sr-only" role="status"></span>
   <ul>
     {{ range sort $entries "date" "desc" }}
       <li>
         <time datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "January 2, 2006" }}</time>
-        <a href="{{ .url }}">{{ .title | markdownify }}</a>
+        <span>
+          <a href="{{ .url }}">{{ .title | markdownify }}</a>
+          {{ range .tags }}
+            <button type="button" data-topic="{{ . }}" aria-label="Filter by {{ . }}" disabled>[{{ . }}]</button>
+          {{ end }}
+        </span>
       </li>
     {{ end }}
   </ul>
 </main>
+<script>
+(() => {
+  const blog = document.querySelector('.blog-page');
+  const filters = blog.querySelector('.blog-filters');
+  const rows = blog.querySelectorAll('li');
+  filters.hidden = false;
+  blog.querySelectorAll('button[data-topic]').forEach(button => {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const topic = button.dataset.topic;
+      let count = 0;
+      rows.forEach(row => {
+        row.hidden = !!topic && !row.querySelector('[data-topic="' + topic + '"]');
+        if (!row.hidden) count++;
+      });
+      for (const filter of filters.children) {
+        filter.setAttribute('aria-pressed', filter.dataset.topic === topic);
+        if (filter.dataset.topic === topic && !filters.contains(button)) {
+          filter.focus({ preventScroll: true });
+          window.scrollTo(0, 0);
+        }
+      }
+      blog.querySelector('[role="status"]').textContent =
+        count + ' ' + topic + (count === 1 ? ' post' : ' posts');
+    });
+  });
+})();
+</script>
 {{ end }}

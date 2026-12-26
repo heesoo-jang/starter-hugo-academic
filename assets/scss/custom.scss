@@ -16,7 +16,35 @@
   a:focus-visible { outline: 2px solid #881c1c; outline-offset: 4px; }
   [id] { scroll-margin-top: 110px; }
 }
-.blog-page { max-width: 860px; }
+.blog-page {
+  max-width: 860px;
+  h1 { margin-bottom: .25em; }
+  [hidden] { display: none; }
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #625a5a;
+    font: inherit;
+    font-size: .85em;
+    white-space: nowrap;
+    cursor: pointer;
+    &:hover, &[aria-pressed="true"] {
+      color: #881c1c;
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+    &:focus-visible { outline: 2px solid #881c1c; outline-offset: 2px; }
+  }
+  .blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(10px, 3vw, 24px);
+    margin-bottom: 1.4em;
+    button { min-height: 44px; }
+  }
+  li button { margin-left: .25em; min-height: 28px; }
+}
 .blog-page ul { list-style: none; margin: 0; padding: 0; }
 .blog-page li {
   display: grid;
