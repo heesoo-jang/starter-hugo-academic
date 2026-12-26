@@ -1,588 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Heesoo Jang | Research Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Heesoo Jang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Merriweather&amp;display=swap">
 <style>
-  :root{
-    --ink:#1a1a1a;
-    --muted:#5c5c5c;
-    --faint:#8a8a8a;
-    --rule:#e4e1da;
-    --bg:#fbfaf7;
-    --card:#ffffff;
-    --accent:#7a4a2b;
-    --accent-soft:#f0e9e0;
-    --pub:#3a5a40;
-    --pres:#7a4a2b;
-    --maxw:1040px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--red:#881c1c;--mute:#625a5a;--line:#e5dedd}
+body{margin:0;background:white;color:#252222;font:18px/1.65 Merriweather,Georgia,serif}
+a{color:var(--red);text-underline-offset:.18em;text-decoration:underline;text-decoration-thickness:1px}
+button{border:0;background:none;font:inherit;padding:0;cursor:pointer;color:inherit;text-align:left}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+header{background:var(--red);color:#fff;box-shadow:0 2px 5px #0002;font:14px Lato,Arial,sans-serif}
+.bar{display:flex;align-items:center;gap:27px;min-height:70px;padding:0 33px}
+header a{color:white;text-decoration:none}
+.brand{font-size:21.6px;font-weight:700}
+nav{display:flex;gap:19px;align-items:center}
+nav a{opacity:.8;padding:12px 0}
+nav a[aria-current],nav a:hover{opacity:1}
+nav a[aria-current]{font-weight:700}
+.search,.menu{margin-left:auto;display:grid;place-items:center;min-width:40px;min-height:44px;opacity:.9}
+.search{margin-right:-10px}
+.menu{display:none}
+main{max-width:860px;margin:0 auto;padding:48px 28px}
+h1{font:500 45px/1.2 Georgia,'Times New Roman',serif;margin:0 0 12px}
+.intro{font-size:.93em;margin-bottom:17px}
+.intro button{color:var(--mute);font-size:.9em;margin-left:6px;min-height:32px}
+.intro button:after{content:'';display:inline-block;vertical-align:3px;width:6px;height:6px;border:solid;border-width:0 1px 1px 0;transform:rotate(45deg);margin-left:8px}
+.intro [aria-expanded=true]:after{transform:rotate(225deg);vertical-align:0}
+#about{font-size:.93em;color:#494142;max-width:70ch}
 
-  /* Header */
-  header.masthead{
-    padding:64px 0 36px;
-    border-bottom:2px solid var(--ink);
-    margin-bottom:8px;
-  }
-  .name{
-    font-family:Georgia,'Times New Roman',serif;
-    font-size:2.6rem;
-    letter-spacing:.5px;
-    margin:0 0 6px;
-    font-weight:700;
-  }
-  .role{
-    font-size:1.05rem;
-    color:var(--muted);
-    font-style:italic;
-    margin:0 0 18px;
-  }
-  .intro{
-    font-size:1.08rem;
-    color:var(--ink);
-    max-width:800px;
-    margin:0;
-  }
+.intro button:hover,main a:hover{color:#571010;text-decoration:underline}
+#results{list-style:none;border-top:1px solid var(--line);margin:24px 0 0;padding:24px 0 0}
+li{display:grid;grid-template-columns:4.9em minmax(0,1fr);align-items:baseline;margin:0 0 23px}
+li div{text-wrap:balance}
+.pending{color:var(--mute);font:15px Lato,Arial,sans-serif;white-space:nowrap}
+time,.status{color:var(--mute);font-size:.95em;font-variant-numeric:tabular-nums}
+cite{display:block;color:var(--mute);font:15.5px/1.5 Lato,Arial,sans-serif;margin-top:4px}
+h2{font:700 16px/1.5 Lato,Arial,sans-serif;color:var(--red)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font:14px/1.6 Lato,Arial,sans-serif}
+#find{display:flex;align-items:center;gap:15px;margin-bottom:8px}
+input{border:1px solid #9e9292;border-radius:2px;padding:9px 12px;font:16px Lato,Arial,sans-serif;flex:1;min-width:0}
+#find button,#empty{font-size:15px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:730px){
+ .bar{min-height:60px;flex-wrap:wrap;gap:0;padding:0 20px}
+ .brand{font-size:20px;flex:1}
+ nav{display:none;order:4;width:100%;justify-content:space-between;padding-bottom:8px}
+ nav.open{display:flex}
+ .menu{display:grid;margin:0 -10px 0 5px}
+ .search{margin:0}
+ body{font-size:17px}
+ main{padding:28px 22px}
+ h1{font-size:37px;margin-bottom:10px}
+ .intro{margin-bottom:9px}
 
-  .eyebrow,
-  .section-label{
-    font-size:.72rem;
-    letter-spacing:1.4px;
-    text-transform:uppercase;
-    color:var(--accent);
-    font-weight:750;
-    margin:0 0 10px;
-  }
-  .section-title{
-    font-family:Georgia,'Times New Roman',serif;
-    font-size:1.75rem;
-    line-height:1.25;
-    margin:0 0 10px;
-  }
-  .section-intro{color:var(--muted);max-width:700px;margin:0 0 22px;}
-
-  /* TOC */
-  nav.toc{margin:36px 0 10px;}
-  .program-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:14px;
-    margin:0;
-    padding:0;
-    list-style:none;
-  }
-  .program-card{
-    display:block;
-    height:100%;
-    padding:20px;
-    background:var(--card);
-    border:1px solid var(--rule);
-    border-radius:10px;
-    color:var(--ink);
-    text-decoration:none;
-    transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;
-  }
-  .program-card:hover,
-  .program-card:focus-visible{
-    border-color:var(--accent);
-    transform:translateY(-2px);
-    box-shadow:0 8px 24px rgba(49,35,25,.08);
-    outline:none;
-  }
-  .program-name{display:block;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.08rem;line-height:1.3;margin-bottom:7px;}
-  .program-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent-soft);font-size:1.25rem;margin-bottom:14px;}
-  .program-question{display:block;color:var(--muted);font-size:.92rem;line-height:1.5;}
-  .program-meta{display:block;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-top:14px;}
-
-  /* Expand / collapse controls */
-  .controls{
-    display:flex;
-    gap:10px;
-    margin:14px 0 0;
-    font-family:Helvetica,Arial,sans-serif;
-    font-size:.8rem;
-  }
-  .controls button{
-    background:none;
-    border:1px solid var(--rule);
-    border-radius:5px;
-    padding:6px 13px;
-    cursor:pointer;
-    color:var(--accent);
-    font:inherit;
-    transition:background .15s ease;
-  }
-  .controls button:hover{background:var(--accent-soft);}
-  .controls button[aria-pressed="true"]{
-    background:var(--accent);
-    border-color:var(--accent);
-    color:#fff;
-  }
-  .controls-status{
-    margin:8px 0 0;
-    color:var(--muted);
-    font-size:.78rem;
-    min-height:1.3em;
-  }
-
-  /* Bucket sections */
-  section.bucket{
-    margin:64px 0;
-    scroll-margin-top:20px;
-  }
-  .bucket-head{
-    display:block;
-    border-bottom:1px solid var(--ink);
-    padding-bottom:10px;
-    margin-bottom:6px;
-  }
-  .bucket-letter{display:block;font-size:.7rem;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
-  .bucket-title{
-    font-family:Georgia,'Times New Roman',serif;
-    font-size:1.5rem;
-    margin:0;
-    font-weight:700;
-  }
-  .bucket-tagline{
-    font-size:1rem;
-    color:var(--muted);
-    margin:10px 0 26px;
-    max-width:720px;
-  }
-  .flagship{
-    display:inline-block;
-    font-family:Helvetica,Arial,sans-serif;
-    font-size:.62rem;
-    letter-spacing:1px;
-    text-transform:uppercase;
-    background:var(--accent);
-    color:#fff;
-    padding:3px 8px;
-    border-radius:3px;
-    vertical-align:middle;
-    margin-left:8px;
-    font-weight:700;
-  }
-
-  /* Project cards (collapsible) */
-  details.project{
-    background:var(--card);
-    border:1px solid var(--rule);
-    border-left:3px solid var(--accent);
-    border-radius:6px;
-    margin-bottom:14px;
-    overflow:hidden;
-    scroll-margin-top:20px;
-  }
-  details.project:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
-  details.project > summary{
-    list-style:none;
-    cursor:pointer;
-    padding:16px 22px;
-    font-size:1rem;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    user-select:none;
-  }
-  details.project > summary::-webkit-details-marker{display:none;}
-  details.project > summary:hover{color:var(--accent);}
-  details.project[open] > summary{
-    border-bottom:1px solid var(--rule);
-  }
-  .chev{
-    font-family:Helvetica,Arial,sans-serif;
-    font-weight:400;
-    color:var(--accent);
-    transition:transform .2s ease;
-    font-size:1.25rem;
-    line-height:1;
-    flex-shrink:0;
-  }
-  details.project[open] > summary .chev{transform:rotate(90deg);}
-  .project-body{padding:16px 22px 18px;}
-  .summary-copy{display:block;min-width:0;}
-  .project-title{display:block;font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;font-weight:700;line-height:1.35;color:var(--ink);}
-  .project-summary{display:block;color:var(--muted);font-size:.88rem;font-weight:400;line-height:1.45;margin-top:5px;}
-  .project-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-  .status{
-    display:inline-block;
-    font-size:.66rem;
-    line-height:1;
-    letter-spacing:.45px;
-    text-transform:uppercase;
-    font-weight:750;
-    color:var(--pub);
-    background:#edf3ed;
-    border-radius:999px;
-    padding:5px 8px;
-  }
-  .status.ongoing{color:var(--accent);background:var(--accent-soft);}
-
-  .selected-work{margin:52px 0 12px;}
-  .selected-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
-  .selected-card{background:var(--ink);color:#fff;border-radius:10px;padding:22px;text-decoration:none;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;}
-  .selected-card:hover,.selected-card:focus-visible{background:var(--accent);outline:none;}
-  .selected-card small{display:block;text-transform:uppercase;letter-spacing:1px;color:#d8d2ca;font-size:.67rem;font-weight:700;margin-bottom:12px;}
-  .selected-card strong{display:block;font-family:Georgia,'Times New Roman',serif;font-size:1.18rem;line-height:1.35;}
-  .selected-card span{display:block;font-size:.85rem;line-height:1.45;color:#e8e4df;margin-top:14px;}
-
-  .methods-box{
-    margin:46px 0 10px;
-    padding:24px;
-    background:var(--accent-soft);
-    border-radius:10px;
-    border:1px solid #e3d8ca;
-  }
-  .methods-box h2{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;margin:0 0 8px;}
-  .methods-box p{margin:0;color:#3e3934;max-width:850px;}
-  .methods-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
-  .methods-list span{background:var(--card);border:1px solid #dfd4c6;border-radius:999px;padding:5px 10px;font-size:.78rem;color:var(--accent);font-weight:650;}
-
-  .group-label{
-    font-family:Helvetica,Arial,sans-serif;
-    font-size:.66rem;
-    letter-spacing:1.2px;
-    text-transform:uppercase;
-    font-weight:700;
-    margin:14px 0 8px;
-    color:var(--faint);
-  }
-  .group-label:first-child{margin-top:0;}
-  ul.cites{margin:0 0 4px;padding:0;list-style:none;}
-  ul.cites li{
-    position:relative;
-    padding:6px 0 6px 20px;
-    font-size:.95rem;
-    color:#2a2a2a;
-    border-bottom:1px solid #f3f1ec;
-  }
-  ul.cites li:last-child{border-bottom:none;}
-  ul.cites li::before{
-    content:"";
-    position:absolute;
-    left:2px;
-    top:13px;
-    width:7px;height:7px;
-    border-radius:50%;
-    background:var(--accent);
-  }
-  ul.cites.pub li::before{background:var(--pub);}
-  ul.cites.pres li::before{background:var(--pres);}
-  .venue{font-style:italic;}
-  .award{
-    display:inline-block;
-    font-family:Helvetica,Arial,sans-serif;
-    font-size:.66rem;
-    letter-spacing:.4px;
-    background:var(--accent-soft);
-    color:var(--accent);
-    padding:1px 7px;
-    border-radius:3px;
-    margin-left:5px;
-    font-weight:700;
-    white-space:nowrap;
-  }
-  .note{
-    font-size:.86rem;
-    color:var(--muted);
-    font-style:italic;
-    margin:10px 0 0;
-    padding-top:8px;
-    border-top:1px dotted var(--rule);
-  }
-  a.doi{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);}
-  a.doi:hover{border-bottom-color:var(--accent);}
-
-  /* Legend */
-  .legend{
-    display:flex;
-    flex-wrap:wrap;
-    gap:22px;
-    margin:24px 0 0;
-    font-family:Helvetica,Arial,sans-serif;
-    font-size:.8rem;
-    color:var(--muted);
-  }
-  .legend span{display:inline-flex;align-items:center;gap:7px;}
-  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
-  .dot.pub{background:var(--pub);}
-  .dot.pres{background:var(--pres);}
-
-  footer{
-    margin:50px 0 40px;
-    padding-top:20px;
-    border-top:1px solid var(--rule);
-    font-size:.82rem;
-    color:var(--faint);
-    font-family:Helvetica,Arial,sans-serif;
-  }
-
-  @media (max-width:560px){
-    .name{font-size:2rem;}
-    header.masthead{padding:42px 0 28px;}
-    details.project > summary{padding:14px 16px;font-size:1.02rem;}
-    .project-body{padding:14px 16px 16px;}
-    .bucket-title{font-size:1.25rem;}
-    .program-grid,.selected-grid{grid-template-columns:1fr;}
-    .selected-card{min-height:0;}
-    .project-summary{font-size:.84rem;}
-  }
+ #results{margin-top:18px;padding-top:20px}
+ li{grid-template-columns:1fr;gap:2px;margin-bottom:22px}
+ time,.status{font-size:.85em}
+ cite{font-size:15px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header><div class="bar">
+<a href="https://www.heesoojang.com/" class="brand">Heesoo Jang</a>
+<nav id="nav" aria-label="Main"><a href="https://www.heesoojang.com/">Home</a><a href="/research/" aria-current="page">Research</a><a href="https://www.heesoojang.com/blog/">Blog</a><a href="https://www.heesoojang.com/uploads/HEESOO%20JANG_CV.pdf">CV</a></nav>
+<button class="search" aria-label="Search research" aria-expanded="false" aria-controls="find"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3H22M2 10H22M2 17H22"/></svg></button>
+</div></header>
+<main>
+<h1>Research</h1>
+<div class="intro">My research asks who governs what a democracy knows. <button aria-controls="about" aria-expanded="false">More</button>
+<div id="about" hidden><p>Journalism, platforms, and AI increasingly operate as interconnected governors of democratic knowledge, shaping what becomes publicly knowable and credible, whose expertise counts, and who bears responsibility when information systems fail. Across the United States, South Korea, and other national contexts, I study how these institutions produce knowledge, authorize stakeholder voice, and exercise corporate and infrastructural power.</p><h2>Methods</h2><p>I design empirical studies of systems that cannot be directly observed and translate normative theory into measurable baselines. This makes it possible to study not only what institutional texts and technical outputs contain, but also which context, obligations, and stakeholder voices should have appeared and did not.</p><p>Computational text analysis · Mixed-method AI auditing · Surveys · Interviews and focus groups · Qualitative and thematic analysis · Normative and legal inquiry</p></div></div>
+<div id="find" hidden><input type="search" placeholder="Search titles, journals, or years" aria-label="Search titles, journals, or years"><button>Close</button></div>
 
-  <p style="padding-top:22px;margin:0;"><a href="/" style="color:var(--accent);text-decoration:none;font-size:.95rem;">&larr; Back to heesoojang.com</a></p>
-
-  <header class="masthead">
-    <p class="eyebrow">Research portfolio</p>
-    <h1 class="name">Heesoo Jang</h1>
-    <p class="role">Assistant Professor of Media Law and Ethics &middot; University of Massachusetts Amherst</p>
-    <p class="intro">My research asks <strong>who governs what a democracy knows</strong>. Journalism, platforms, and AI increasingly operate as interconnected governors of democratic knowledge, shaping what becomes publicly knowable and credible, whose expertise counts, and who bears responsibility when information systems fail.</p>
-    <p class="intro" style="margin-top:14px;">Across the United States, South Korea, and other national contexts, I study how these institutions produce knowledge, authorize stakeholder voice, and exercise corporate and infrastructural power.</p>
-    <div class="legend">
-      <span><span class="dot pub"></span> <span aria-hidden="true">📄</span> Published work / dissertation</span>
-      <span><span class="dot pres"></span> <span aria-hidden="true">🎤</span> Conference paper</span>
-    </div>
-  </header>
-
-  <nav class="toc">
-    <p class="section-label">Three research strands</p>
-    <h2 class="section-title">Explore the portfolio</h2>
-    <p class="section-intro">The projects below form one research program on democratic knowledge governance. Each strand follows power and accountability across institutions rather than treating journalism, platforms, AI, law, and corporations as separate domains.</p>
-    <ol class="program-grid">
-      <li><a class="program-card" href="#a"><span class="program-icon" aria-hidden="true">📰</span><span class="program-name">AI, Journalism &amp; Public Knowledge</span><span class="program-question">How do AI and platform systems reshape journalism's economic, ethical, and infrastructural conditions?</span><span class="program-meta">4 projects</span></a></li>
-      <li><a class="program-card" href="#b"><span class="program-icon" aria-hidden="true">⚖️</span><span class="program-name">AI Governance, Law &amp; Stakeholder Voice</span><span class="program-question">Who is authorized to define AI in legal and policy settings, and whose experience is excluded?</span><span class="program-meta">3 projects</span></a></li>
-      <li><a class="program-card" href="#c"><span class="program-icon" aria-hidden="true">🏛️</span><span class="program-name">Corporate &amp; Infrastructural Power</span><span class="program-question">How do firms and states claim legitimacy while distributing or avoiding responsibility?</span><span class="program-meta">4 projects</span></a></li>
-    </ol>
-    <div class="controls">
-      <button type="button" id="expand-all" aria-pressed="false">Expand all</button>
-      <button type="button" id="collapse-all" aria-pressed="true">Collapse all</button>
-    </div>
-    <p class="controls-status" id="controls-status" role="status" aria-live="polite">All project details are currently collapsed.</p>
-  </nav>
-
-  <section class="selected-work" aria-labelledby="selected-title">
-    <p class="section-label">Selected work</p>
-    <h2 class="section-title" id="selected-title">Three places to begin</h2>
-    <p class="section-intro">Three projects that introduce the program's central concerns: consequential omission, democratic accountability, and infrastructural dependency.</p>
-    <div class="selected-grid">
-      <a class="selected-card" href="#llm-elections"><span><small><span aria-hidden="true">🗳️</span> Public knowledge</small><strong>LLMs and U.S. Elections</strong></span><span>Auditing not only what generative AI gets wrong, but what it leaves democratically unusable.</span></a>
-      <a class="selected-card" href="#democracy-journalism"><span><small><span aria-hidden="true">📰</span> Journalism</small><strong>Democracy-Framed Journalism</strong></span><span>Showing how routine election coverage can normalize claims that reject democratic procedure.</span></a>
-      <a class="selected-card" href="#infrastructure-capture"><span><small><span aria-hidden="true">🔗</span> Infrastructure</small><strong>Journalism's Dependency Trap</strong></span><span>Tracing how news institutions come to rely on AI infrastructure they cannot control, audit, or readily leave.</span></a>
-    </div>
-  </section>
-
-  <section class="methods-box" aria-labelledby="methods-title">
-    <p class="section-label">Cross-cutting expertise</p>
-    <h2 id="methods-title">Auditing opaque systems and measuring consequential absence</h2>
-    <p>I design empirical studies of systems that cannot be directly observed and translate normative theory into measurable baselines. This makes it possible to study not only what institutional texts and technical outputs contain, but also which context, obligations, and stakeholder voices should have appeared and did not.</p>
-    <div class="methods-list" aria-label="Research methods"><span>Computational text analysis</span><span>Mixed-method AI auditing</span><span>Surveys</span><span>Interviews and focus groups</span><span>Qualitative and thematic analysis</span><span>Normative and legal inquiry</span></div>
-  </section>
-
-  <!-- BUCKET A -->
-  <section class="bucket" id="a">
-    <div class="bucket-head">
-      <span class="bucket-letter">Strand 1</span>
-      <h2 class="bucket-title">AI, Journalism &amp; Public Knowledge<span class="flagship">Flagship</span></h2>
-    </div>
-    <p class="bucket-tagline">How AI and platform systems reshape journalism's economic, ethical, and infrastructural conditions, and what those changes do to public knowledge.</p>
-
-    <details class="project" id="llm-elections">
-      <summary><span class="summary-copy"><span class="project-title">LLMs and U.S. Elections</span><span class="project-summary">How accurately and democratically do large language models represent U.S. elections?</span><span class="project-meta"><span class="status">Published</span><span class="status ongoing">Conference paper</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Peer-reviewed publication</div>
-        <ul class="cites pub">
-          <li>Jang, H.*, McGregor, S. C.*, &amp; Neill, L.* (2026). Inaccuracies, omissions, and bullshit: 2024 U.S. elections through the eyes of ChatGPT. <span class="venue">Information, Communication &amp; Society</span> [Special issue]. <a class="doi" href="https://doi.org/10.1080/1369118X.2026.2685121">Article</a></li>
-        </ul>
-        <div class="group-label">Conference paper</div>
-        <ul class="cites pres">
-          <li>Jang, H.*, McGregor, S. C.*, &amp; Neill, L.* (2025, September). Investigating the Democratic Alignment of LLMs during the 2024 U.S. Elections. <span class="venue">APSA</span>, Vancouver.</li>
-        </ul>
-        <p class="note">Contribution. Extends communicative gatekeeping theory to generative systems and develops democratic information standards for evaluating consequential omissions.</p>
-      </div>
-    </details>
-
-    <details class="project" id="democracy-journalism">
-      <summary><span class="summary-copy"><span class="project-title">Democracy-Framed Journalism &amp; the Legitimation of Far-Right News</span><span class="project-summary">How can established news routines normalize actors and claims that undermine democratic institutions?</span><span class="project-meta"><span class="status">Published</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Peer-reviewed publications</div>
-        <ul class="cites pub">
-          <li>Jang, H.*, &amp; Kreiss, D.* (2025). Safeguarding the peaceful transfer of power: Pro-democracy electoral frames and journalist coverage of election deniers during the 2022 U.S. midterm elections. <span class="venue">The International Journal of Press/Politics</span>, 30(3), 775–796. <a class="doi" href="https://doi.org/10.1177/19401612241235819">Article</a> <a class="doi" href="https://journals.sagepub.com/doi/suppl/10.1177/19401612241235819/suppl_file/sj-docx-1-hij-10.1177_19401612241235819.docx">Supplement</a></li>
-          <li>Archer, A. M. N., Schmitt, C., McGregor, S. C., &amp; Jang, H. (2025). Presidential authority and the legitimation of far-right news. <span class="venue">The International Journal of Press/Politics</span>, 30(1), 14–37. <a class="doi" href="https://doi.org/10.1177/19401612241235630">Article</a> <a class="doi" href="https://journals.sagepub.com/doi/suppl/10.1177/19401612241235630/suppl_file/sj-docx-1-hij-10.1177_19401612241235630.docx">Supplement</a></li>
-        </ul>
-        <p class="note">Contribution. Introduces democracy-framed electoral coverage and identifies presidential mentions as authority signals that can transfer institutional legitimacy to far-right media.</p>
-      </div>
-    </details>
-
-    <details class="project" id="infrastructure-capture">
-      <summary><span class="summary-copy"><span class="project-title">AI Infrastructure Dependency in Journalism</span><span class="project-summary">What happens when journalism relies on technical infrastructure it does not control, cannot fully audit, and cannot easily exit?</span><span class="project-meta"><span class="status ongoing">Conference paper</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Conference paper</div>
-        <ul class="cites pres">
-          <li>Jang, H. (2026, April). Lessons from the platform era for AI governance: The infrastructural dependency trap in local journalism. <span class="venue">Local Journalism Researchers Workshop</span>, Duke in DC, Washington.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="project">
-      <summary><span class="summary-copy"><span class="project-title">Amplification, Repair &amp; Celebrity Journalism Ethics</span><span class="project-summary">Why can a correction fail to repair reputational harm after allegations have circulated across an attention economy?</span><span class="project-meta"><span class="status ongoing">Conference paper</span><span class="status">Award-winning paper</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Research presentation</div>
-        <ul class="cites pres"><li>Jang, H. (2025, August). The Case of G-Dragon and the Ethics of Celebrity Journalism. <span class="venue">AEJMC</span>, San Francisco. <span class="award">First Place Faculty Paper</span></li></ul>
-      </div>
-    </details>
-  </section>
-
-  <!-- BUCKET B -->
-  <section class="bucket" id="b">
-    <div class="bucket-head">
-      <span class="bucket-letter">Strand 2</span>
-      <h2 class="bucket-title">AI Governance, Law &amp; Stakeholder Voice</h2>
-    </div>
-    <p class="bucket-tagline">Who is authorized to define AI in legal and policy settings, who is recognized as an expert, and whose experience counts as evidence.</p>
-
-    <details class="project" id="stakeholder-voice">
-      <summary><span class="summary-copy"><span class="project-title">A Theory of Stakeholder Voices for Legal AI</span><span class="project-summary">Before a technology is adopted, who gets to define what it is for and which consequences matter?</span><span class="project-meta"><span class="status ongoing">Conference paper</span><span class="status">Top paper</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Conference papers</div>
-        <ul class="cites pres">
-          <li>Jang, H.*, Reid, A.*, &amp; Ringel, E.* (2025, August). Who gets to shape the future? A theory of stakeholder voices for understanding legal AI. Political Communication Division, <span class="venue">AEJMC Annual Conference</span>, San Francisco.</li>
-          <li>Jang, H.*, Reid, A.*, &amp; Ringel, E.* (2025, March). Beyond innovation diffusion theory: Stakeholder perspectives in news coverage of legal AI adoption. Law &amp; Policy Division, <span class="venue">AEJMC Southeast Colloquium</span>, Chapel Hill. <span class="award">Top Faculty Paper</span></li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="project">
-      <summary><span class="summary-copy"><span class="project-title">Whose Voice Counts in News Coverage of Legal AI?</span><span class="project-summary">How does news coverage authorize institutional experts while rendering people subject to AI-assisted legal decisions largely absent?</span><span class="project-meta"><span class="status ongoing">Conference paper</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Conference paper</div>
-        <ul class="cites pres">
-          <li>Jang, H., Ringel, E., &amp; Reid, A. (2025, June). The future of justice: A computational mixed-method approach to news coverage of AI in the United States legal system. Law &amp; Policy Division, <span class="venue">ICA Conference</span>, Denver.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="project">
-      <summary><span class="summary-copy"><span class="project-title">First Amendment Theory in an Age of Synthetic Media</span><span class="project-summary">What happens to the marketplace-of-ideas metaphor when speech has no identifiable human speaker and expressive supply is effectively unbounded?</span><span class="project-meta"><span class="status">Published</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Published law review</div>
-        <ul class="cites pub">
-          <li>Schroeder, J., &amp; Jang, H. (2026). A synthetic marketplace: Rethinking First Amendment theory in the age of AI-generated video. <span class="venue">Business, Entrepreneurship &amp; Tax Law Review</span>, University of Missouri School of Law. <a class="doi" href="https://scholarship.law.missouri.edu/betr/">Publication</a></li>
-        </ul>
-        <p class="note">Contribution. Argues that courts need an account of expressive value that does not depend entirely on attribution.</p>
-      </div>
-    </details>
-
-  </section>
-
-  <!-- BUCKET C -->
-  <section class="bucket" id="c">
-    <div class="bucket-head">
-      <span class="bucket-letter">Strand 3</span>
-      <h2 class="bucket-title">Corporate &amp; Infrastructural Power</h2>
-    </div>
-    <p class="bucket-tagline">How firms and states convert the language of responsibility and autonomy into legitimacy, and how harms and obligations move across privately controlled infrastructures.</p>
-
-    <details class="project">
-      <summary><span class="summary-copy"><span class="project-title">Layered Affordances &amp; Platform-Enabled Harm</span><span class="project-summary">How do harms compound as people and content move across platforms with different features and moderation regimes?</span><span class="project-meta"><span class="status">Published</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Peer-reviewed publication</div>
-        <ul class="cites pub">
-          <li>Jang, H., &amp; Narayanamoorthy, N. (2025). Echo chambers of digital harm: Insights into layered affordances from India and South Korea. <span class="venue">Social Media + Society</span>, 11(4), 20563051251383528. <a class="doi" href="https://doi.org/10.1177/20563051251383528">Article</a> <a class="doi" href="https://journals.sagepub.com/doi/suppl/10.1177/20563051251383528/suppl_file/sj-docx-1-sms-10.1177_20563051251383528.docx">Supplement</a></li>
-        </ul>
-        <div class="group-label">Related work</div>
-        <ul class="cites pres">
-          <li>Jang, H. (2023, October). Using Data Feminism to Study South Korea's Mass Digital Sex Trafficking Case. <span class="venue">A Toolbox of Feminist Wonder Workshop, CSCW '23</span>, Minneapolis.</li>
-          <li>Jang, H., et al. (2023). Platform (In)Justice: A Call for a Global Research Agenda. <span class="venue">CSCW '23</span>, Minneapolis.</li>
-          <li>Abidin, T., &amp; Jang, H. (2026, April). Her face, their fantasy: How deepfakes exploit accessibility. <span class="venue">UMass Amherst SBS Undergraduate Research Symposium</span>, Amherst. <span class="award">Undergraduate mentee first author</span></li>
-        </ul>
-        <p class="note">Contribution. Shows why platform-by-platform content policy is insufficient for harms produced across X, Instagram, and Telegram, and why platform theory requires comparative, non-Western cases.</p>
-      </div>
-    </details>
-
-    <details class="project">
-      <summary><span class="summary-copy"><span class="project-title">Public Expectations of AI Companies &amp; Participatory Governance</span><span class="project-summary">How do knowledge, optimism, and populist attitudes shape demands for corporate obligation and public participation?</span><span class="project-meta"><span class="status ongoing">Conference papers</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Three-country survey research</div>
-        <ul class="cites pres">
-          <li>Xu, H., Zhu, Y. E., Jang, H., &amp; Juarez Miro, C. (2026, August). Value-based communication in the AI industry: Public evaluation of AI companies' organization–public relationships and governance expectations. Public Relations Division, <span class="venue">AEJMC Annual Conference</span>, New Orleans.</li>
-          <li>Xu, H., Zhu, Y. E., Jang, H., &amp; Juarez Miro, C. (2026, June). From optimism to obligation: How positive orientation toward AI drives public demand for corporate digital responsibility. Public Relations Division, <span class="venue">ICA Annual Conference</span>, Cape Town.</li>
-          <li>Zhu, Y. E., Juarez Miro, C., Jang, H., &amp; Xu, H. (2026, June). Confidence engages; understanding withdraws: How knowledge and populist attitudes shape orientations toward AI and participatory governance across three countries. Political Communication Division, <span class="venue">ICA Annual Conference</span>, Cape Town.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="project">
-      <summary><span class="summary-copy"><span class="project-title">Sovereign AI, Symbolic Autonomy &amp; Material Dependency</span><span class="project-summary">How do governments narrate national control while depending on a small number of firms, supply chains, and geopolitical alliances?</span><span class="project-meta"><span class="status ongoing">Conference paper</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Conference paper</div>
-        <ul class="cites pres">
-          <li>Jang, H. (2025, October). Exporting autonomy, importing dependency: The geopolitical work of "sovereign AI." <span class="venue">AAAI/ACM Conference on AI, Ethics, and Society</span>, Madrid. [Non-archival track]</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="project" id="ai-ethics">
-      <summary><span class="summary-copy"><span class="project-title">AI Ethics Discourse &amp; Corporate Responsibility</span><span class="project-summary">When institutions invoke ethics and responsibility, which harms and obligations become visible, and which remain outside enforceable accountability?</span><span class="project-meta"><span class="status">Dissertation</span><span class="status ongoing">Conference paper</span></span></span><span class="chev">&rsaquo;</span></summary>
-      <div class="project-body">
-        <div class="group-label">Foundational work</div>
-        <ul class="cites pub">
-          <li>Jang, H. (2024). An Integrative Framing Study of the Public Discourse around Artificial Intelligence (AI) Ethics [Doctoral dissertation, University of North Carolina at Chapel Hill]. <a class="doi" href="https://doi.org/10.17615/jd4c-dk43">Dissertation</a></li>
-        </ul>
-        <div class="group-label">Conference papers</div>
-        <ul class="cites pres">
-          <li>Jang, H. (2025, August). The ethics we read: How news media shape the moral imagination of AI. <span class="venue">PolNet-PaCSS</span>, Boston/Cambridge.</li>
-          <li>Jang, H., &amp; Cho, J. (2024, June). An assessment of reported biases and harms of large language models. Human-Machine Communication Interest Group, <span class="venue">ICA Annual Conference</span>, Gold Coast. <span class="award">Top Paper</span></li>
-          <li>Jang, H. (2023, November). Bringing AI under critical CSR scrutiny: A critical CSR assessment of major AI companies' communication of responsible AI. Public Relations Division, <span class="venue">NCA Annual Conference</span>, National Harbor.</li>
-          <li>Jang, H. (2023, March). What should CSR in the AI industry look like? A current assessment and a framework for the future. <span class="venue">IPRRC</span>, Orlando.</li>
-        </ul>
-        <p class="note">Finding. The language of ethics and responsibility expanded much faster than the scope of enforceable obligation.</p>
-      </div>
-    </details>
-
-  </section>
-
-  <footer>
-    Heesoo Jang &middot; Department of Journalism, University of Massachusetts Amherst &middot; heesoojang.com
-  </footer>
-
-</div>
-
+<p role="status" class="sr" style="margin:0"></p>
+<p id="empty" hidden>No papers found.</p>
+<ul id="results" aria-label="Published and in-press papers">
+  <li>
+    <span class="status">In press</span>
+    <div>Mapping stakeholder voices in U.S. news coverage of legal AI: A typology of discourse positions in a contested institutional domain <span class="pending">(link to be added)</span>
+    <cite>Journal of Information Technology &amp; Politics</cite></div>
+  </li>
+  <li>
+    <time datetime="2026">2026</time>
+    <div><a href="https://doi.org/10.1080/1369118X.2026.2685121">Inaccuracies, omissions, and bullshit: 2024 U.S. elections through the eyes of ChatGPT</a>
+    <cite>Information, Communication &amp; Society</cite></div>
+  </li>
+  <li>
+    <time datetime="2026">2026</time>
+    <div><a href="https://scholarship.law.missouri.edu/betr/vol10/iss1/5/">A Synthetic Marketplace: Rethinking First Amendment Theory In the Age of AI-Generated Video</a>
+    <cite>Business, Entrepreneurship &amp; Tax Law Review</cite></div>
+  </li>
+  <li>
+    <time datetime="2025">2025</time>
+    <div><a href="https://doi.org/10.1177/20563051251383528">Echo Chambers of Digital Harm: Insights Into Layered Affordances From India and South Korea</a>
+    <cite>Social Media + Society</cite></div>
+  </li>
+  <li>
+    <time datetime="2025">2025</time>
+    <div><a href="https://doi.org/10.1177/19401612241235819">Safeguarding the Peaceful Transfer of Power: Pro-Democracy Electoral Frames and Journalist Coverage of Election Deniers During the 2022 U.S. Midterm Elections</a>
+    <cite>The International Journal of Press/Politics</cite></div>
+  </li>
+  <li>
+    <time datetime="2025">2025</time>
+    <div><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11870796/">Digital Marketing Strategies Used to Promote Waterpipe Tobacco Among Retailers and Manufacturers</a>
+    <cite>Substance Use &amp; Misuse</cite></div>
+  </li>
+  <li>
+    <time datetime="2025">2025</time>
+    <div><a href="https://doi.org/10.1177/19401612241235630">Presidential Authority and the Legitimation of Far-Right News</a>
+    <cite>The International Journal of Press/Politics</cite></div>
+  </li>
+  <li>
+    <time datetime="2024">2024</time>
+    <div><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11793110/">Waterpipe Tobacco Brands and Flavors Sold Online in the USA</a>
+    <cite>Substance Use &amp; Misuse</cite></div>
+  </li>
+  <li>
+    <time datetime="2024">2024</time>
+    <div><a href="https://doi.org/10.1080/1369118X.2023.2234970">Social media policy in two dimensions: understanding the role of anti-establishment beliefs and political ideology in Americans’ attribution of responsibility regarding online content</a>
+    <cite>Information, Communication &amp; Society</cite></div>
+  </li>
+  <li>
+    <time datetime="2023">2023</time>
+    <div><a href="https://www.heesoojang.com/uploads/janglee2023-leeluda.pdf">Introducing the Co-oriented Scansis (CoS) model: A case of chatbot, Lee-Luda</a>
+    <cite>Public Relations Review</cite></div>
+  </li>
+</ul>
+<footer>Heesoo Jang &nbsp; · &nbsp; Department of Journalism, University of Massachusetts Amherst</footer>
+</main>
 <script>
-  (function(){
-    var projects = Array.from(document.querySelectorAll('details.project'));
-    var expandButton = document.getElementById('expand-all');
-    var collapseButton = document.getElementById('collapse-all');
-    var status = document.getElementById('controls-status');
+const q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 
-    function setAll(open){
-      projects.forEach(function(project){ project.open = open; });
-      expandButton.setAttribute('aria-pressed', String(open));
-      collapseButton.setAttribute('aria-pressed', String(!open));
-      status.textContent = open
-        ? 'All ' + projects.length + ' projects expanded. Scroll down to view their publications and presentations.'
-        : 'All project details are collapsed.';
-    }
+const rows=all('#results li'), input=q('input');
+function apply(){
+ const term=input.value.trim().toLowerCase();
+ let count=0;
+ rows.forEach(row=>{
+  row.hidden=!row.textContent.toLowerCase().includes(term);
+  if(!row.hidden)count++;
+ });
+ q('[role=status]').textContent=count+(count===1?' paper':' papers');
+ q('#empty').hidden=count>0;
+}
+all('[aria-controls]').forEach(b=>b.onclick=()=>{
+ const el=document.getElementById(b.getAttribute('aria-controls'));
+ const open=b.getAttribute('aria-expanded')!=='true';
+ b.setAttribute('aria-expanded',open);
+ if(el.id==='nav')el.classList.toggle('open',open);
+ else el.hidden=!open;
+ if(el.id==='find'){
+  if(open)input.focus();
+  else{input.value='';apply();b.focus()}
+ }
+ if(el.id==='about')b.textContent=open?'Less':'More';
+});
+input.oninput=apply;
+q('#find button').onclick=()=>q('.search').click();
+input.onkeydown=e=>{if(e.key==='Escape')q('.search').click()};
 
-    expandButton.addEventListener('click', function(){ setAll(true); });
-    collapseButton.addEventListener('click', function(){ setAll(false); });
-  })();
 </script>
 </body>
 </html>
-
